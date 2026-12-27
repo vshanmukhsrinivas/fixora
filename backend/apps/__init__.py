@@ -1,0 +1,1 @@
+"""Fixora Django domain applications."""

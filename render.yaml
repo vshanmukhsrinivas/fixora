@@ -1,0 +1,44 @@
+databases:
+  - name: fixora-db
+    databaseName: fixora
+    user: fixora
+    plan: free
+
+services:
+  - type: web
+    name: fixora-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: >-
+      pip install -r requirements/prod.txt &&
+      python manage.py collectstatic --noinput &&
+      python manage.py migrate &&
+      python manage.py seed_fixora --with-demo-users
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60
+    healthCheckPath: /api/v1/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.9"
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fixora-db
+          property: connectionString
+      - key: USE_SQLITE
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PAYMENT_SANDBOX_MODE
+        value: "true"
+      - key: MESSAGING_SANDBOX_MODE
+        value: "true"
