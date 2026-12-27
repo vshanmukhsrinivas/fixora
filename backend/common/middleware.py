@@ -46,7 +46,7 @@ class SecurityHardeningMiddleware:
         response.setdefault("X-Frame-Options", "DENY")
         response.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
-        response.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+        response.setdefault("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
         response.setdefault("X-XSS-Protection", "0")
         return response
 

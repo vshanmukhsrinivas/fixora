@@ -16,7 +16,7 @@ from apps.technicians.models import TechnicianProfile
 
 
 @pytest.mark.django_db
-def test_registration_requires_phone_and_google_auth_works(api_client):
+def test_registration_requires_phone_and_google_auth_works(api_client, admin_user):
     missing_phone = api_client.post(
         "/api/v1/auth/register/",
         {
@@ -41,6 +41,17 @@ def test_registration_requires_phone_and_google_auth_works(api_client):
     assert google_resp.data["user"]["role"] == "CUSTOMER"
     assert google_resp.data["user"]["is_verified"] is True
     assert "access" in google_resp.data
+
+    # Non-customer accounts (e.g. ADMIN) must be blocked from public Google Sign-In
+    admin_google = api_client.post(
+        "/api/v1/auth/google/",
+        {
+            "email": admin_user.email,
+            "full_name": admin_user.full_name,
+        },
+        format="json",
+    )
+    assert admin_google.status_code in (401, 403)
 
 
 @pytest.mark.django_db

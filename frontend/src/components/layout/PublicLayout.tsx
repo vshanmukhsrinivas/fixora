@@ -145,12 +145,12 @@ export function PublicLayout() {
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-foreground">Portals &amp; Logins</h4>
+            <h4 className="text-sm font-semibold text-foreground">Account</h4>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/login" className="hover:text-primary">Customer Sign In</Link></li>
-              <li><Link to="/technician/login" className="hover:text-primary">Repair Technician Portal</Link></li>
-              <li><Link to="/supervisor/login" className="hover:text-primary">Supervisor Portal</Link></li>
-              <li><Link to="/admin/login" className="hover:text-primary">Administrator Portal</Link></li>
+              <li><Link to="/login" className="hover:text-primary">Sign In</Link></li>
+              <li><Link to="/register" className="hover:text-primary">Create Account</Link></li>
+              <li><Link to="/customer/repairs" className="hover:text-primary">Track My Repairs</Link></li>
+              <li><Link to="/customer/notifications" className="hover:text-primary">Notifications</Link></li>
             </ul>
           </div>
           <div>

@@ -59,7 +59,7 @@ export function GoogleSignInButton({ mode = 'signin' }: { mode?: 'signin' | 'sig
       window.google.accounts.id.renderButton(gsiBtnRef.current, {
         theme: 'outline',
         size: 'large',
-        width: '100%',
+        width: Math.min(360, gsiBtnRef.current.offsetWidth || 340),
         text: mode === 'signup' ? 'signup_with' : 'signin_with',
       })
     }
@@ -109,13 +109,24 @@ export function GoogleSignInButton({ mode = 'signin' }: { mode?: 'signin' | 'sig
       </div>
 
       {clientId ? (
-        <div ref={gsiBtnRef} className="flex justify-center" />
+        <div ref={gsiBtnRef} className="flex min-h-[42px] justify-center" />
       ) : (
         <Button
           type="button"
           variant="outline"
           disabled={busy}
-          onClick={() => setDevModalOpen((v) => !v)}
+          onClick={() => {
+            if (import.meta.env.DEV) {
+              setDevModalOpen((v) => !v)
+            } else {
+              toast({
+                title: 'Google Sign-In requires setup',
+                description:
+                  'Add VITE_GOOGLE_CLIENT_ID in Vercel and GOOGLE_CLIENT_ID on Render from Google Cloud Console.',
+                variant: 'default',
+              })
+            }
+          }}
           className="w-full gap-2.5 bg-card"
         >
           <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">

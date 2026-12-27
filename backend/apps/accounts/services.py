@@ -64,6 +64,10 @@ def google_login_or_register(
 
     existing = User.objects.filter(email__iexact=resolved_email).first()
     if existing:
+        if existing.role != UserRole.CUSTOMER:
+            raise AuthenticationFailed(
+                "Google Sign-In is only available for customer accounts. Please sign in with your email and password."
+            )
         if not existing.is_active:
             raise AuthenticationFailed("This Fixora account has been deactivated.")
         updated_fields = []

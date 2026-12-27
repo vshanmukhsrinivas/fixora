@@ -331,7 +331,7 @@ describe('Fixora Frontend', () => {
     expect(waUrl).toBe('https://wa.me/919876543210?text=Appointment%20Confirmed')
   })
 
-  it('renders Customer, Technician, Supervisor, and Admin portals with Google Sign-In and password visibility toggle', () => {
+  it('renders unified Sign in to Fixora page without admin or staff portal tabs and toggles password visibility', () => {
     render(
       <ThemeProvider>
         <AuthProvider>
@@ -344,10 +344,10 @@ describe('Fixora Frontend', () => {
       </ThemeProvider>,
     )
 
-    expect(screen.getByRole('tab', { name: /Customer/i })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: /Technician/i })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: /Supervisor/i })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: /Admin/i })).toBeInTheDocument()
+    expect(screen.getByText(/Sign in to Fixora/i)).toBeInTheDocument()
+    expect(screen.queryByRole('tab', { name: /Admin/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('tab', { name: /Technician/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('tab', { name: /Supervisor/i })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Sign in with Google/i })).toBeInTheDocument()
 
     // Password eye toggle switches input type cleanly
@@ -355,15 +355,6 @@ describe('Fixora Frontend', () => {
     expect(pwInput.type).toBe('password')
     fireEvent.click(screen.getByRole('button', { name: /Show password/i }))
     expect(pwInput.type).toBe('text')
-
-    fireEvent.click(screen.getByRole('tab', { name: /Supervisor/i }))
-    expect(screen.getByText(/Repair Supervisor Portal/i)).toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('tab', { name: /Technician/i }))
-    expect(screen.getByText(/Repair Technician Portal/i)).toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('tab', { name: /Admin/i }))
-    expect(screen.getByText(/Administrator Portal/i)).toBeInTheDocument()
   })
 
   it('requires 10-digit mobile number and offers Google signup on RegisterPage', () => {

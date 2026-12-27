@@ -64,9 +64,9 @@ export function App() {
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/login" element={<LoginPage />} />
-                <Route path="/technician/login" element={<LoginPage defaultRole="TECHNICIAN" lockRole />} />
-                <Route path="/supervisor/login" element={<LoginPage defaultRole="SUPERVISOR" lockRole />} />
-                <Route path="/admin/login" element={<LoginPage defaultRole="ADMIN" lockRole />} />
+                <Route path="/technician/login" element={<Navigate to="/login" replace />} />
+                <Route path="/supervisor/login" element={<Navigate to="/login" replace />} />
+                <Route path="/admin/login" element={<Navigate to="/login" replace />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
